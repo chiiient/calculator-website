@@ -1,0 +1,83 @@
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalkulator Modern — Orange & Grey</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Background Blobs -->
+    <div class="bg-blob blob-1"></div>
+    <div class="bg-blob blob-2"></div>
+    <div class="bg-blob blob-3"></div>
+
+    <!-- Calculator -->
+    <div class="calculator-wrapper">
+        <div class="calculator">
+            <div class="calculator-header">
+                <h1>Calculator</h1>
+                <div class="accent-line"></div>
+            </div>
+
+            <!-- Mode Toggle -->
+            <div class="mode-toggle">
+                <button class="mode-btn active" onclick="toggleMode('basic')">Basic</button>
+                <button class="mode-btn" onclick="toggleMode('scientific')">Scientific</button>
+            </div>
+
+            <!-- Display -->
+            <div class="display" id="display">
+                <div class="history" id="history"></div>
+                <div class="current" id="current">0</div>
+            </div>
+
+            <!-- Scientific Panel -->
+            <div class="scientific-panel" id="scientificPanel">
+                <button class="btn-scientific" onclick="scientificFunc('sin')">sin</button>
+                <button class="btn-scientific" onclick="scientificFunc('cos')">cos</button>
+                <button class="btn-scientific" onclick="scientificFunc('tan')">tan</button>
+                <button class="btn-scientific" onclick="scientificFunc('log')">log</button>
+                <button class="btn-scientific" onclick="scientificFunc('ln')">ln</button>
+                <button class="btn-scientific" onclick="scientificFunc('sqrt')">√</button>
+                <button class="btn-scientific" onclick="scientificFunc('square')">x²</button>
+                <button class="btn-scientific" onclick="scientificFunc('pi')">π</button>
+            </div>
+
+            <!-- Buttons -->
+            <div class="buttons">
+                <button class="btn btn-function" onclick="clearAll()">AC</button>
+                <button class="btn btn-function" onclick="toggleSign()">+/−</button>
+                <button class="btn btn-function" onclick="percentage()">%</button>
+                <button class="btn btn-operator" data-op="/" onclick="setOperator('/')">÷</button>
+
+                <button class="btn btn-number" onclick="appendNumber('7')">7</button>
+                <button class="btn btn-number" onclick="appendNumber('8')">8</button>
+                <button class="btn btn-number" onclick="appendNumber('9')">9</button>
+                <button class="btn btn-operator" data-op="*" onclick="setOperator('*')">×</button>
+
+                <button class="btn btn-number" onclick="appendNumber('4')">4</button>
+                <button class="btn btn-number" onclick="appendNumber('5')">5</button>
+                <button class="btn btn-number" onclick="appendNumber('6')">6</button>
+                <button class="btn btn-operator" data-op="-" onclick="setOperator('-')">−</button>
+
+                <button class="btn btn-number" onclick="appendNumber('1')">1</button>
+                <button class="btn btn-number" onclick="appendNumber('2')">2</button>
+                <button class="btn btn-number" onclick="appendNumber('3')">3</button>
+                <button class="btn btn-operator" data-op="+" onclick="setOperator('+')">+</button>
+
+                <button class="btn btn-number btn-zero" onclick="appendNumber('0')">0</button>
+                <button class="btn btn-number" onclick="appendDot()">.</button>
+                <button class="btn btn-equals" onclick="calculate()">=</button>
+            </div>
+
+            <div class="footer-brand">Calc • Orange Edition</div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast"></div>
+</body>
+<script src="index.js"></script>
+</html>
